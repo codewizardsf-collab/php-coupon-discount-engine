@@ -1,21 +1,46 @@
-# PHP Coupon Discount Engine
+﻿# PHP Coupon Discount Engine
 
-PHP project for configurable promotions, coupon stacking rules, eligibility checks, and audit-friendly discount explanations.
+A composable PHP discount engine for applying percent and fixed promotions with eligibility thresholds and audit-friendly discount explanations.
 
-## Resume Fit
+## Stack
 
-- Replaces nested pricing conditionals with composable discount rules.
-- Useful for Laravel/PHP ecommerce resumes.
-- Demonstrates testable pricing logic.
+PHP 8, pricing rules, ecommerce discounts
 
-## Run
+## Problem
+
+Promotion logic often becomes unmaintainable when every campaign is implemented as nested conditionals. This project keeps pricing rules explicit and testable.
+
+## Architecture
+
+- DiscountRule defines code, type, value, and minimum subtotal.
+- DiscountEngine applies rules in order and returns detailed discount breakdowns.
+- The test script verifies stacked discount behavior.
+
+## Implemented Production Readiness
+
+- CI executes the PHP discount test script.
+- Unknown discount types fail fast.
+- Discount results include remaining subtotal after each rule.
+
+## Run And Test
 
 ```powershell
 php tests\DiscountEngineTest.php
 ```
 
-## Production Next Steps
+## Quality Gates
 
-- Add admin-configurable rules.
-- Add database persistence.
-- Add integration into checkout pricing APIs.
+- Project-specific GitHub Actions workflow included under .github/workflows/ci.yml.
+- Generated build outputs and dependency folders are excluded through .gitignore.
+- Tests and validation commands are intentionally small enough to run during code review.
+
+## Production Extension Points
+
+- Add database-backed promotion configuration.
+- Add customer and SKU eligibility rules.
+- Expose engine through checkout pricing APIs.
+
+## Repository Hygiene
+
+This repository contains original portfolio code only. It does not include employer source code, private resumes, generated binaries, local credentials, or large media files.
+
